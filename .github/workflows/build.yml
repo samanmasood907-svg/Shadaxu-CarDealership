@@ -1,0 +1,34 @@
+name: Build CarShop ASI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup MSVC Compiler
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Download ScriptHookV SDK
+      run: |
+        curl -L -A "Mozilla/5.0" -o sdk.zip "http://dev-c.com"
+        Expand-Archive -Path sdk.zip -DestinationPath sdk -Force
+
+    - name: Compile to ASI
+      run: |
+        cl /LD /EHsc /I sdk/inc main.cpp script.cpp /link /LIBPATH:sdk/lib ScriptHookV.lib user32.lib /OUT:CarShop.asi
+
+    - name: Upload CarShop.asi
+      uses: actions/upload-artifact@v4
+      with:
+        name: CarShop-Plugin
+        path: CarShop.asi
