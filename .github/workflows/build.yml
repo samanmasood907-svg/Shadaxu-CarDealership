@@ -21,8 +21,8 @@ jobs:
     - name: Download ScriptHookV SDK
       run: |
         $h = "github.com"
-        $u = "gta-chaos-mod"
-        $r = "scripthookv-sdk"
+        $u = "Give-Two"
+        $r = "ScriptHookV"
         git clone --depth 1 ("https://" + $h + "/" + $u + "/" + $r + ".git") sdk_repo
 
     - name: Compile SHADAXU_Cars.asi
@@ -36,3 +36,4 @@ jobs:
       with:
         name: SHADAXU-Cars-ASI
         path: SHADAXU_Cars.asi
+
