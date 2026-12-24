@@ -1,4 +1,4 @@
-name: Build CarShop ASI
+name: Build SHADAXU Car System
 
 on:
   push:
@@ -23,12 +23,12 @@ jobs:
         curl -L -A "Mozilla/5.0" -o sdk.zip "http://dev-c.com"
         Expand-Archive -Path sdk.zip -DestinationPath sdk -Force
 
-    - name: Compile to ASI
+    - name: Compile SHADAXU_Cars.asi
       run: |
-        cl /LD /EHsc /I sdk/inc main.cpp script.cpp /link /LIBPATH:sdk/lib ScriptHookV.lib user32.lib /OUT:CarShop.asi
+        cl /LD /EHsc /std:c++17 /I sdk/inc script.cpp /link /LIBPATH:sdk/lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
 
-    - name: Upload CarShop.asi
+    - name: Upload SHADAXU_Cars.asi
       uses: actions/upload-artifact@v4
       with:
-        name: CarShop-Plugin
-        path: CarShop.asi
+        name: SHADAXU-Cars-ASI
+        path: SHADAXU_Cars.asi
