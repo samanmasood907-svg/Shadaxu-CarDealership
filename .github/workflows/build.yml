@@ -20,12 +20,15 @@ jobs:
 
     - name: Download ScriptHookV SDK
       run: |
-        curl -L -A "Mozilla/5.0" -e "http://dev-c.com" -o sdk.zip "http://dev-c.com"
-        Expand-Archive -Path sdk.zip -DestinationPath sdk -Force
+        git clone --depth 1 https://github.com sdk_repo
+        mkdir sdk\inc
+        mkdir sdk\lib
+        Copy-Item "sdk_repo\sdk\inc\*" "sdk\inc\" -Recurse -Force
+        Copy-Item "sdk_repo\sdk\lib\*" "sdk\lib\" -Recurse -Force
 
     - name: Compile SHADAXU_Cars.asi
       run: |
-        cl /LD /EHsc /std:c++17 /I sdk/inc script.cpp /link /LIBPATH:sdk/lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
+        cl /LD /EHsc /std:c++17 /I sdk\inc script.cpp /link /LIBPATH:sdk\lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
 
     - name: Upload SHADAXU_Cars.asi
       uses: actions/upload-artifact@v4
