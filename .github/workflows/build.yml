@@ -20,7 +20,7 @@ jobs:
 
     - name: Download ScriptHookV SDK
       run: |
-        curl -L -A "Mozilla/5.0" -o sdk.zip "http://dev-c.com"
+        curl -L -A "Mozilla/5.0" -e "http://dev-c.com" -o sdk.zip "http://dev-c.com"
         Expand-Archive -Path sdk.zip -DestinationPath sdk -Force
 
     - name: Compile SHADAXU_Cars.asi
