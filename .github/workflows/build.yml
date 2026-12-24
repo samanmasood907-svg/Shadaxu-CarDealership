@@ -21,14 +21,10 @@ jobs:
     - name: Download ScriptHookV SDK
       run: |
         git clone --depth 1 https://github.com sdk_repo
-        mkdir sdk\inc
-        mkdir sdk\lib
-        Copy-Item "sdk_repo\sdk\inc\*" "sdk\inc\" -Recurse -Force
-        Copy-Item "sdk_repo\sdk\lib\*" "sdk\lib\" -Recurse -Force
 
     - name: Compile SHADAXU_Cars.asi
       run: |
-        cl /LD /EHsc /std:c++17 /I sdk\inc script.cpp /link /LIBPATH:sdk\lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
+        cl /LD /EHsc /std:c++17 /I sdk_repo\inc script.cpp /link /LIBPATH:sdk_repo\lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
 
     - name: Upload SHADAXU_Cars.asi
       uses: actions/upload-artifact@v4
