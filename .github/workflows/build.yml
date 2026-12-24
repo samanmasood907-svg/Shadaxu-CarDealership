@@ -20,7 +20,9 @@ jobs:
 
     - name: Download ScriptHookV SDK
       run: |
-        git clone --depth 1 https://github.com sdk_repo
+        $user = "crosire"
+        $repo = "scripthookvdotnet"
+        git clone --depth 1 ("https://" + "https://github.com" + $user + "/" + $repo + ".git") sdk_repo
 
     - name: Compile SHADAXU_Cars.asi
       run: |
