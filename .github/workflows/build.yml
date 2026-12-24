@@ -27,7 +27,9 @@ jobs:
 
     - name: Compile SHADAXU_Cars.asi
       run: |
-        cl /LD /EHsc /std:c++17 /I sdk_repo\inc script.cpp /link /LIBPATH:sdk_repo\lib ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
+        $incDir = (Get-ChildItem -Path sdk_repo -Filter "natives.h" -Recurse | Select-Object -First 1).DirectoryName
+        $libDir = (Get-ChildItem -Path sdk_repo -Filter "ScriptHookV.lib" -Recurse | Select-Object -First 1).DirectoryName
+        cl /LD /EHsc /std:c++17 /I "$incDir" script.cpp /link /LIBPATH:"$libDir" ScriptHookV.lib user32.lib /OUT:SHADAXU_Cars.asi
 
     - name: Upload SHADAXU_Cars.asi
       uses: actions/upload-artifact@v4
